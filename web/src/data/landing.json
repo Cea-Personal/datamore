@@ -1,17 +1,17 @@
 {
   "hero": {
-    "title": "Reliable data.<br><span class=\"text-secondary\">Less repetitive work.</span>",
-    "subtitle": "Datamore helps growing organizations turn scattered data and repetitive business processes into reliable analytics and AI-powered workflows.",
+    "title": "Connect your data.<br><span class=\"text-secondary\">Automate your work.</span><br>Scale your business.",
+    "subtitle": "We build reliable data systems, intelligent automations and reusable technology solutions that help growing businesses operate more efficiently.",
     "buttons": [
       {
-        "label": "Free Data & AI Assessment",
+        "label": "Explore Solutions",
         "variant": "primary",
-        "url": "/contact"
+        "url": "/solutions"
       },
       {
-        "label": "Explore our approach",
+        "label": "Explore Products",
         "variant": "secondary",
-        "url": "/work"
+        "url": "/products"
       }
     ],
     "image": {
@@ -19,9 +19,9 @@
       "url": "/hero_image.png"
     },
     "badge": {
-      "label": "Data & Analytics · AI Automation",
-      "caption": "Clarity for your business. Time for your team.",
-      "icon": "analytics"
+      "label": "Data \u00b7 AI \u00b7 Automation",
+      "caption": "Built around the way your business works.",
+      "icon": "hub"
     }
   },
   "whatWeDo": {
@@ -74,7 +74,7 @@
         "label": "Lower Operational Costs"
       },
       {
-        "value": "3–5x",
+        "value": "3\u20135x",
         "label": "Faster Decision Cycles"
       },
       {

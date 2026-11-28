@@ -1,0 +1,142 @@
+{
+  "enabled": true,
+  "database": "var/news.sqlite3",
+  "output": "var/fundamentals-news.json",
+  "refresh_seconds": 900,
+  "max_age_seconds": 1800,
+  "timeout_seconds": 5,
+  "max_bytes": 2000000,
+  "max_articles": 5,
+  "sources": [
+    {
+      "source_id": "octa",
+      "categories": [
+        "MARKET_NEWS",
+        "USD_EUR",
+        "GEOPOLITICAL",
+        "RISK_SENTIMENT"
+      ],
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ]
+    },
+    {
+      "source_id": "fed",
+      "categories": [
+        "CENTRAL_BANK",
+        "INTEREST_RATES"
+      ],
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ]
+    },
+    {
+      "source_id": "ecb",
+      "categories": [
+        "CENTRAL_BANK",
+        "INTEREST_RATES",
+        "USD_EUR"
+      ],
+      "symbols": [
+        "EURUSD"
+      ]
+    },
+    {
+      "source_id": "fed_rates",
+      "categories": [
+        "TREASURY_YIELDS",
+        "INTEREST_RATES"
+      ],
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ]
+    },
+    {
+      "source_id": "bls_cpi",
+      "categories": [
+        "INFLATION"
+      ],
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ]
+    },
+    {
+      "source_id": "bls_jobs",
+      "categories": [
+        "EMPLOYMENT"
+      ],
+      "symbols": [
+        "EURUSD"
+      ]
+    },
+    {
+      "source_id": "bea",
+      "categories": [
+        "INFLATION"
+      ],
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ]
+    },
+    {
+      "source_id": "coindesk",
+      "categories": [
+        "CRYPTO",
+        "RISK_SENTIMENT",
+        "MARKET_NEWS"
+      ],
+      "symbols": [
+        "BTCUSD"
+      ]
+    },
+    {
+      "source_id": "bls_api",
+      "categories": [
+        "EMPLOYMENT",
+        "INFLATION"
+      ],
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "cointelegraph",
+      "categories": [
+        "CRYPTO",
+        "MARKET_NEWS",
+        "RISK_SENTIMENT"
+      ],
+      "symbols": [
+        "BTCUSD"
+      ],
+      "enabled": true
+    },
+    {
+      "source_id": "fxstreet",
+      "categories": [
+        "MARKET_NEWS",
+        "USD_EUR"
+      ],
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "enabled": true
+    }
+  ],
+  "fxstreet_transport": "curl_cffi_chrome120"
+}

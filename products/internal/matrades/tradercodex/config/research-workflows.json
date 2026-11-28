@@ -1,0 +1,52 @@
+[
+  {
+    "workflow_id": "daily-market-intelligence",
+    "timezone": "UTC",
+    "hour": 6,
+    "minute": 0,
+    "weekdays": [0,1,2,3,4,5,6],
+    "skills": ["market-intelligence", "technical-analysis"],
+    "prompt_file": "workflows/daily-market-intelligence.md",
+    "enabled": false
+  },
+  {
+    "workflow_id": "london-session-preparation",
+    "timezone": "Europe/London",
+    "hour": 7,
+    "minute": 0,
+    "weekdays": [0,1,2,3,4],
+    "skills": ["market-intelligence", "technical-analysis"],
+    "prompt_file": "workflows/london-session-preparation.md",
+    "enabled": false
+  },
+  {
+    "workflow_id": "new-york-session-preparation",
+    "timezone": "America/New_York",
+    "hour": 8,
+    "minute": 0,
+    "weekdays": [0,1,2,3,4],
+    "skills": ["market-intelligence", "technical-analysis"],
+    "prompt_file": "workflows/new-york-session-preparation.md",
+    "enabled": false
+  },
+  {
+    "workflow_id": "daily-trading-portfolio-review",
+    "timezone": "America/New_York",
+    "hour": 17,
+    "minute": 15,
+    "weekdays": [0,1,2,3,4,5,6],
+    "skills": ["portfolio-review", "trading-review"],
+    "prompt_file": "workflows/daily-trading-portfolio-review.md",
+    "enabled": false
+  },
+  {
+    "workflow_id": "weekly-strategy-research",
+    "timezone": "America/New_York",
+    "hour": 10,
+    "minute": 0,
+    "weekdays": [5],
+    "skills": ["strategy-research", "trading-review"],
+    "prompt_file": "workflows/weekly-strategy-research.md",
+    "enabled": false
+  }
+]

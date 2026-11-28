@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "mode": "PAPER",
+  "broker": "SYNTHETIC_UNIT_TEST_BROKER",
+  "account_currency": "USD",
+  "observed_at": "2026-10-20T11:52:00.831028+00:00",
+  "timezone": "Europe/Helsinki",
+  "time_reference": "SYNTHETIC_TEST_ONLY Europe/Helsinki clock fixture",
+  "bar_anchors": {
+    "D1": "2026-10-08T21:00:00+00:00",
+    "H4": "2026-10-18T21:00:00+00:00",
+    "H1": "2026-10-20T00:00:00+00:00",
+    "M15": "2026-10-20T08:45:00+00:00",
+    "M5": "2026-10-20T10:40:00+00:00"
+  },
+  "commission_per_lot_per_side": 0,
+  "swap_long_per_lot_day": 0,
+  "swap_short_per_lot_day": 0,
+  "slippage_bps_per_side": 1,
+  "assumptions": "SYNTHETIC_TEST_ONLY sizing, costs and sessions; never production evidence",
+  "instruments": {
+    "EURUSD": {
+      "specification": {
+        "mapping": {
+          "symbol": "EURUSD",
+          "broker_symbol": "EURUSD",
+          "base_currency": "EUR",
+          "profit_currency": "USD"
+        },
+        "observed_at": "2026-10-20T11:36:34.716330Z",
+        "digits": 5,
+        "point": "0.00001",
+        "contract_size": "100000.0",
+        "tick_size": "0.00001",
+        "tick_value": "1.0",
+        "tick_value_profit": "1.0",
+        "tick_value_loss": "1.0",
+        "volume_min": "0.01",
+        "volume_max": "500.0",
+        "volume_step": "0.01",
+        "stops_level_points": 14,
+        "freeze_level_points": 0,
+        "spread_points": 14,
+        "spread_floating": true,
+        "trade_mode": 4,
+        "order_mode_flags": 127,
+        "supported_order_types": [
+          "MARKET",
+          "LIMIT",
+          "STOP",
+          "STOP_LIMIT",
+          "STOP_LOSS",
+          "TAKE_PROFIT",
+          "CLOSE_BY"
+        ],
+        "filling_mode_flags": 1,
+        "expiration_mode_flags": 15
+      },
+      "max_spread_points": 14,
+      "reference_price": 1.12124,
+      "schedule": {
+        "broker_symbol": "EURUSD",
+        "windows": [
+          {
+            "weekday": 0,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 1,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 2,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 3,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 4,
+            "start_second": 300,
+            "end_second": 86400
+          }
+        ],
+        "quote_windows": [
+          {
+            "weekday": 0,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 1,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 2,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 3,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 4,
+            "start_second": 0,
+            "end_second": 86400
+          }
+        ],
+        "timezone": "Europe/Helsinki",
+        "reference": "SYNTHETIC_TEST_ONLY session fixture",
+        "valid_from": "2026-10-20T11:36:34.684654+00:00",
+        "valid_until": "2026-11-02T00:00:00+02:00",
+        "overrides": {
+          "2026-10-25": [
+            {
+              "weekday": 6,
+              "start_second": 83100,
+              "end_second": 86400
+            }
+          ],
+          "2026-10-26": [
+            {
+              "weekday": 0,
+              "start_second": 0,
+              "end_second": 82800
+            },
+            {
+              "weekday": 0,
+              "start_second": 83100,
+              "end_second": 86400
+            }
+          ],
+          "2026-10-27": [
+            {
+              "weekday": 1,
+              "start_second": 0,
+              "end_second": 82800
+            },
+            {
+              "weekday": 1,
+              "start_second": 83100,
+              "end_second": 86400
+            }
+          ],
+          "2026-10-28": [
+            {
+              "weekday": 2,
+              "start_second": 0,
+              "end_second": 82800
+            },
+            {
+              "weekday": 2,
+              "start_second": 83100,
+              "end_second": 86400
+            }
+          ],
+          "2026-10-29": [
+            {
+              "weekday": 3,
+              "start_second": 0,
+              "end_second": 82800
+            },
+            {
+              "weekday": 3,
+              "start_second": 83100,
+              "end_second": 86400
+            }
+          ],
+          "2026-10-30": [
+            {
+              "weekday": 4,
+              "start_second": 0,
+              "end_second": 82800
+            }
+          ],
+          "2026-10-31": []
+        },
+        "quote_overrides": {
+          "2026-10-25": null,
+          "2026-10-26": null,
+          "2026-10-27": null,
+          "2026-10-28": null,
+          "2026-10-29": null,
+          "2026-10-30": null,
+          "2026-10-31": null
+        }
+      }
+    },
+    "XAUUSD": {
+      "specification": {
+        "mapping": {
+          "symbol": "XAUUSD",
+          "broker_symbol": "XAUUSD",
+          "base_currency": "USD",
+          "profit_currency": "USD"
+        },
+        "observed_at": "2026-10-20T11:36:34.947031Z",
+        "digits": 2,
+        "point": "0.01",
+        "contract_size": "100.0",
+        "tick_size": "0.01",
+        "tick_value": "1.0",
+        "tick_value_profit": "1.0",
+        "tick_value_loss": "1.0",
+        "volume_min": "0.01",
+        "volume_max": "500.0",
+        "volume_step": "0.01",
+        "stops_level_points": 40,
+        "freeze_level_points": 0,
+        "spread_points": 32,
+        "spread_floating": true,
+        "trade_mode": 4,
+        "order_mode_flags": 127,
+        "supported_order_types": [
+          "MARKET",
+          "LIMIT",
+          "STOP",
+          "STOP_LIMIT",
+          "STOP_LOSS",
+          "TAKE_PROFIT",
+          "CLOSE_BY"
+        ],
+        "filling_mode_flags": 1,
+        "expiration_mode_flags": 15
+      },
+      "max_spread_points": 32,
+      "reference_price": 4125.04,
+      "schedule": {
+        "broker_symbol": "XAUUSD",
+        "windows": [
+          {
+            "weekday": 0,
+            "start_second": 3600,
+            "end_second": 86400
+          },
+          {
+            "weekday": 1,
+            "start_second": 3600,
+            "end_second": 86400
+          },
+          {
+            "weekday": 2,
+            "start_second": 3600,
+            "end_second": 86400
+          },
+          {
+            "weekday": 3,
+            "start_second": 3600,
+            "end_second": 86400
+          },
+          {
+            "weekday": 4,
+            "start_second": 3600,
+            "end_second": 86400
+          }
+        ],
+        "quote_windows": [
+          {
+            "weekday": 0,
+            "start_second": 3600,
+            "end_second": 86400
+          },
+          {
+            "weekday": 1,
+            "start_second": 3600,
+            "end_second": 86400
+          },
+          {
+            "weekday": 2,
+            "start_second": 3600,
+            "end_second": 86400
+          },
+          {
+            "weekday": 3,
+            "start_second": 3600,
+            "end_second": 86400
+          },
+          {
+            "weekday": 4,
+            "start_second": 3600,
+            "end_second": 86400
+          }
+        ],
+        "timezone": "Europe/Helsinki",
+        "reference": "SYNTHETIC_TEST_ONLY session fixture",
+        "valid_from": "2026-10-20T11:36:34.684654+00:00",
+        "valid_until": "2026-11-02T00:00:00+02:00",
+        "overrides": {
+          "2026-10-25": [],
+          "2026-10-26": [
+            {
+              "weekday": 0,
+              "start_second": 0,
+              "end_second": 82800
+            }
+          ],
+          "2026-10-27": [
+            {
+              "weekday": 1,
+              "start_second": 0,
+              "end_second": 82800
+            }
+          ],
+          "2026-10-28": [
+            {
+              "weekday": 2,
+              "start_second": 0,
+              "end_second": 82800
+            }
+          ],
+          "2026-10-29": [
+            {
+              "weekday": 3,
+              "start_second": 0,
+              "end_second": 82800
+            }
+          ],
+          "2026-10-30": [
+            {
+              "weekday": 4,
+              "start_second": 0,
+              "end_second": 82800
+            }
+          ],
+          "2026-10-31": []
+        },
+        "quote_overrides": {
+          "2026-10-25": null,
+          "2026-10-26": null,
+          "2026-10-27": null,
+          "2026-10-28": null,
+          "2026-10-29": null,
+          "2026-10-30": null,
+          "2026-10-31": null
+        }
+      }
+    },
+    "BTCUSD": {
+      "specification": {
+        "mapping": {
+          "symbol": "BTCUSD",
+          "broker_symbol": "BTCUSD",
+          "base_currency": "USD",
+          "profit_currency": "USD"
+        },
+        "observed_at": "2026-10-20T11:36:35.368895Z",
+        "digits": 2,
+        "point": "0.01",
+        "contract_size": "1.0",
+        "tick_size": "0.01",
+        "tick_value": "0.01",
+        "tick_value_profit": "0.01",
+        "tick_value_loss": "0.01",
+        "volume_min": "0.01",
+        "volume_max": "500.0",
+        "volume_step": "0.01",
+        "stops_level_points": 6200,
+        "freeze_level_points": 0,
+        "spread_points": 3100,
+        "spread_floating": true,
+        "trade_mode": 4,
+        "order_mode_flags": 127,
+        "supported_order_types": [
+          "MARKET",
+          "LIMIT",
+          "STOP",
+          "STOP_LIMIT",
+          "STOP_LOSS",
+          "TAKE_PROFIT",
+          "CLOSE_BY"
+        ],
+        "filling_mode_flags": 1,
+        "expiration_mode_flags": 15
+      },
+      "max_spread_points": 3100,
+      "reference_price": 81564.0,
+      "schedule": {
+        "broker_symbol": "BTCUSD",
+        "windows": [
+          {
+            "weekday": 0,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 1,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 2,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 3,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 4,
+            "start_second": 300,
+            "end_second": 86400
+          },
+          {
+            "weekday": 5,
+            "start_second": 7200,
+            "end_second": 86400
+          },
+          {
+            "weekday": 6,
+            "start_second": 300,
+            "end_second": 12600
+          },
+          {
+            "weekday": 6,
+            "start_second": 14400,
+            "end_second": 86400
+          }
+        ],
+        "quote_windows": [
+          {
+            "weekday": 0,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 1,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 2,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 3,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 4,
+            "start_second": 0,
+            "end_second": 86400
+          },
+          {
+            "weekday": 5,
+            "start_second": 7200,
+            "end_second": 86400
+          },
+          {
+            "weekday": 6,
+            "start_second": 0,
+            "end_second": 12600
+          },
+          {
+            "weekday": 6,
+            "start_second": 14400,
+            "end_second": 86400
+          }
+        ],
+        "timezone": "Europe/Helsinki",
+        "reference": "SYNTHETIC_TEST_ONLY session fixture",
+        "valid_from": "2026-10-20T11:36:34.684654+00:00",
+        "valid_until": "2026-11-02T00:00:00+02:00",
+        "overrides": {
+          "2026-10-25": null,
+          "2026-10-26": null,
+          "2026-10-27": null,
+          "2026-10-28": null,
+          "2026-10-29": null,
+          "2026-10-30": null,
+          "2026-10-31": null
+        },
+        "quote_overrides": {
+          "2026-10-25": null,
+          "2026-10-26": null,
+          "2026-10-27": null,
+          "2026-10-28": null,
+          "2026-10-29": null,
+          "2026-10-30": null,
+          "2026-10-31": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "development": {"start": "2030-01-01T00:00:00Z", "end": "2031-01-01T00:00:00Z"},
+  "out_of_sample": {"start": "2031-01-01T00:00:00Z", "end": "2031-07-01T00:00:00Z"},
+  "walk_forward": [],
+  "criteria_reference": "EXAMPLE_ONLY_REPLACE_WITH_PREDECLARED_OPERATOR_RESEARCH_RECORD",
+  "min_oos_trades": 30,
+  "min_profit_factor": 1.2,
+  "max_drawdown_fraction": 0.1,
+  "declared_at": "2029-12-01T00:00:00Z"
+}

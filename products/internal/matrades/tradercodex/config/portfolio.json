@@ -1,0 +1,7 @@
+{
+  "account_ref": null,
+  "server_ref": null,
+  "currency": "USD",
+  "kill_switch": true,
+  "cost_per_lot": {}
+}

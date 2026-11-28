@@ -1,0 +1,12 @@
+{
+  "name": "@stackforge/root",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace=@stackforge/web",
+    "build": "npm run build --workspace=@stackforge/web",
+    "lint": "npm run lint --workspace=@stackforge/web",
+    "api": "uvicorn app.main:app --reload --app-dir apps/api"
+  }
+}

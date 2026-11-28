@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "database": "var/calendar.sqlite3",
+  "calendar_timezone": "America/New_York",
+  "verified_unfiltered_source": true,
+  "accept_declared_history_timezone": true,
+  "covered_currencies": ["USD", "EUR", "ALL"],
+  "refresh_seconds": 3600,
+  "max_age_seconds": 7200,
+  "request_interval_seconds": 300,
+  "timeout_seconds": 10,
+  "max_response_bytes": 2000000,
+  "max_weeks": 54,
+  "history_days": 30,
+  "batch_budget_seconds": 30,
+  "max_consecutive_failures": 3
+}

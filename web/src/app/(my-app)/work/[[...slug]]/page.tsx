@@ -1,14 +1,15 @@
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { workExamples } from '@data/v1'
-import { WorkOverview, WorkDetail } from '../../components/WorkPages'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { solutionUseCases, solutionUseCaseHref } from '@data/v1'
 
-export const metadata: Metadata = { title: 'Work & Approaches | Datamore', description: 'Hypothetical approaches to data and AI business problems, clearly distinguished from completed work.' }
-
-export default async function WorkPage({ params }: { params: Promise<{ slug?: string[] }> }) {
+export default async function WorkPage({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>
+}) {
   const { slug } = await params
-  if (!slug?.length) return <WorkOverview />
-  const example = workExamples.find(item => item.slug === slug[0])
-  if (slug.length !== 1 || !example) notFound()
-  return <WorkDetail example={example} />
+  if (!slug?.length) permanentRedirect('/solutions')
+  if (slug.length !== 1) notFound()
+  const useCase = solutionUseCases.find((item) => item.slug === slug[0])
+  if (!useCase) notFound()
+  permanentRedirect(solutionUseCaseHref(useCase))
 }

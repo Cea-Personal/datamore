@@ -15,7 +15,9 @@ export default function WhatWeDo({ data }: { data: WhatWeDoData }) {
   return (
     <section className="px-margin-mobile md:px-margin-desktop py-24 max-w-container-max mx-auto">
       <div className="text-center mb-16">
-        <h2 className="text-headline-lg text-headline-lg text-primary mb-4">{data.title}</h2>
+        <h2 className="text-headline-lg text-headline-lg text-primary mb-4">
+          {data.title}
+        </h2>
         <div className="w-20 h-1 bg-secondary mx-auto rounded-full"></div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-4xl mx-auto">
@@ -36,7 +38,6 @@ export default function WhatWeDo({ data }: { data: WhatWeDoData }) {
               className="text-secondary text-label-md flex items-center gap-2 group-hover:gap-4 transition-all"
             >
               Explore {card.title}
-              <span className="material-symbols-outlined text-sm">arrow_forward</span>
             </Link>
           </div>
         ))}

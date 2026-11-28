@@ -1,17 +1,74 @@
 {
   "servicelinks": [
-    { "href": "/solutions/data-analytics", "label": "Data & Analytics" },
-    { "href": "/solutions/ai-automation", "label": "AI Automation" }
+    {
+      "href": "/solutions/data-analytics",
+      "label": "Data & Analytics"
+    },
+    {
+      "href": "/solutions/ai-automation",
+      "label": "AI Automation"
+    },
+    {
+      "href": "/solutions/system-integration",
+      "label": "System Integration"
+    },
+    {
+      "href": "/solutions/managed-services",
+      "label": "Managed Services"
+    },
+    {
+      "href": "/services",
+      "label": "Service packages"
+    }
+  ],
+  "productLinks": [
+    {
+      "href": "/products/automation-templates",
+      "label": "Automation Templates"
+    },
+    {
+      "href": "/products/ai-agents-skills",
+      "label": "AI Agents & Skills"
+    },
+    {
+      "href": "/products/data-engineering-kits",
+      "label": "Data Engineering Kits"
+    },
+    {
+      "href": "/products/solution-accelerators",
+      "label": "Solution Accelerators"
+    }
   ],
   "companyLinks": [
-    { "href": "/work", "label": "Work" },
-    { "href": "/insights", "label": "Insights" },
-    { "href": "/about", "label": "About" },
-    { "href": "/contact", "label": "Free Data & AI Assessment" }
+    {
+      "href": "/about",
+      "label": "About Datamore"
+    },
+    {
+      "href": "/resources",
+      "label": "Resources"
+    },
+    {
+      "href": "/trust",
+      "label": "Security & Trust"
+    },
+    {
+      "href": "/contact",
+      "label": "Contact Us"
+    }
   ],
   "legalLinks": [
-    { "href": "/privacy", "label": "Privacy" },
-    { "href": "/terms", "label": "Terms of Use" }
-  ],
-  "socialIcons": ["public", "terminal", "monitoring"]
+    {
+      "href": "/privacy",
+      "label": "Privacy Policy"
+    },
+    {
+      "href": "/terms",
+      "label": "Terms of Use"
+    },
+    {
+      "href": "/licensing",
+      "label": "Product Licensing"
+    }
+  ]
 }

@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codex-trading"
+version = "0.1.0"
+description = "Independent, fail-closed trading system foundation"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "numpy>=2.0,<3",
+  "pandas>=2.2,<3",
+  "ta==0.11.0",
+  "duckdb>=1.2,<2",
+  "pyarrow>=19,<24",
+  "truststore==0.10.5",
+]
+
+[project.optional-dependencies]
+mt5 = ["MetaTrader5==5.0.6231; sys_platform == 'win32' and platform_machine == 'AMD64'"]
+research = ["backtesting>=0.6.5,<0.7"]
+dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "mypy>=1.15,<2", "pandas-stubs>=2.2,<3"]
+
+[project.scripts]
+codex-trading = "codex_trading.cli:main"
+codex-intelligence = "codex_trading.intelligence.cli:main"
+codex-strategies = "codex_trading.strategies.cli:main"
+codex-assurance = "codex_trading.assurance.cli:main"
+codex-worker = "codex_trading.execution.worker:main"
+codex-supervisor = "codex_trading.operations.supervisor:main"
+codex-ops = "codex_trading.operations.cli:main"
+codex-trading-read = "codex_trading.ai.server:main"
+codex-ai-report = "codex_trading.ai.cli:main"
+codex-calendar = "codex_trading.calendar.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codex_trading"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error"]
+markers = [
+  "integration: explicitly configured Windows terminal read-only tests",
+  "calendar_integration: explicitly configured Windows public-calendar tests; no MT5 access",
+]
+
+[tool.ruff]
+extend-exclude = ["exports"]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/codex_trading"]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["ta.*", "duckdb.*", "backtesting.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+branch = true
+source = ["codex_trading"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true

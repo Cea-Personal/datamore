@@ -1,0 +1,12 @@
+{
+  "execution": {
+    "mode": "PAPER",
+    "demo_enabled": false,
+    "account_ref": null,
+    "server_ref": null
+  },
+  "evidence_files": [],
+  "costs": {},
+  "state_root": "var",
+  "emergency_disable": "var/EMERGENCY_DISABLE"
+}

@@ -1,0 +1,6 @@
+{
+  "snapshot_path": "var/ai-inbox/snapshot.json",
+  "audit_path": "var/ai-read-audit.sqlite3",
+  "principals": [],
+  "requests_per_minute": 120
+}

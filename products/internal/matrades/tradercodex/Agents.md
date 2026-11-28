@@ -73,6 +73,26 @@ ARCHITECTURAL RULES
 
 20. Keep implementation simple and modular.
 
+OPERATOR OUTCOME CLARIFICATION — 2026-10-24
+
+- Codex owns strategy hypothesis generation, deterministic rule implementation,
+  historical verification and improvement research. Do not ask the operator to
+  supply a strategy as a prerequisite for completing this project.
+- Retain EURUSD, XAUUSD and BTCUSD. Reducing the initial instrument set or replacing
+  the existing architecture is not the default response to setup difficulties.
+- The intended workflow is research -> exact-version validation -> continuous
+  scanning of all three instruments -> assurance and portfolio risk -> notification
+  of a qualifying setup -> permitted execution -> predefined position management.
+- The operator wants opportunities evaluated every trading day. Measure frequency
+  in real validation results; do not implement a daily trade quota or force entries.
+- Keep routine diagnostics in recorded reports. Aim for concise operator updates
+  about qualifying setups, trade events and actionable operational problems.
+- Separate software test results from strategy validation and actual deployment
+  acceptance. The shipped DRAFT registry is not a set of validated strategies.
+- Preserve the existing PAPER/DEMO permissions, exact-version operator approval,
+  hard risk limits and LIVE prohibition. This clarification does not activate any
+  strategy, change execution mode or authorize broker operations during development.
+
 DEVELOPMENT RULES
 
 - Implement working code, not just design documents.
@@ -95,3 +115,50 @@ At the end of each stage, report:
 - Security and safety findings
 - Outstanding limitations
 - Steps required before the next stage
+
+CURRENT STAGE: READ-ONLY CODEX INTELLIGENCE (OPERATOR'S STAGE 8)
+- Work only inside this project; Matrades remains untouched.
+- Implement Windows-local read-only MT5 data access and opt-in integration tests.
+- Local development uses mocks; actual Windows terminal tests require explicit configuration.
+- Do not perform broker mutations, login/account-switching, Telegram delivery or deployment
+  during development. Use mocked integrations and PAPER execution.
+- Implement and test each requested stage before beginning the next requested stage.
+- Stage 2 uses closed candles and point-in-time sourced evidence; missing inputs stay unavailable.
+- LIVE execution remains disabled in code. Stage 6 may implement explicitly guarded DEMO
+  execution; actual broker acceptance remains a separately configured operator test.
+- Production strategy approval is an operator action. Research output
+  must never be discovered or activated automatically by the runtime.
+- Stage 4 independently checks exact-version evidence, deterministic setups,
+  conditional support, expected net outcomes and fresh execution inputs.
+- Persist every assurance result. No result grants execution or portfolio approval.
+- Unestablished probabilities remain PROBABILITY_NOT_ESTABLISHED; no arbitrary scores.
+- The operator authorized Stages 5 through 8. Complete and test each stage before starting
+  the next. Stop after Stage 8. Never activate research strategies automatically.
+- Stages 5–8 have component implementations and passing mocked tests, but the intended
+  autonomous trading outcome is incomplete. The 2026-10-24 audit identifies execution,
+  data/research intake, source, notification and startup defects/gaps that remain open.
+  Use docs/IMPLEMENTATION_AUDIT_2026-10-24.md for current readiness and repair acceptance;
+  earlier completion reports record component work, not operating acceptance.
+  Remain at Stage 8. Do not progress to Stage 9, activate strategies or enable LIVE.
+- The 24 October engineering follow-up is docs/IMPLEMENTATION_REPAIRS_2026-10-24.md.
+  Normal execution consumes prepared analysis from a separate read-only input process.
+  Preserve entry suspension on reconciliation failure. Positively established PAPER
+  settlements may recover atomically; DEMO management requires matching broker evidence.
+  Historical research handoff uses Export-ResearchData.ps1 and the controlled offline
+  archive importer. It does not establish continuous remote access or trading readiness.
+  Real historical coverage, date-valid sessions/costs, missing publisher categories,
+  strategy validation and Windows operating acceptance remain evidence-dependent work.
+- The Forex Factory supplement reuses the supplied export only as source reference.
+  Never import or run Matrades. Calendar collection stays opt-in; preserve source
+  receipt timestamps, unknown coverage and retrospective backfill labels. Calendar
+  availability never grants wider news coverage. Real Windows/source acceptance
+  and activation remain operator actions; see docs/FOREX_FACTORY_INTEGRATION.md.
+- The operator authorized public source retrieval and conversion of supplied Octa
+  evidence into PAPER configuration. Use Initialize-PaperTrading.ps1 and
+  Start-PaperTrading.ps1 for protected observation; preserve existing environment,
+  account settings, risk locks and strategy approvals. Public source acceptance
+  on the development host is distinct from Windows/MT5 deployment acceptance.
+- Public news collection runs separately from the protective worker. Calendar
+  coverage, news freshness and unavailable categories remain separate. Finance
+  plugins provide read-only research evidence, never executable broker prices or
+  authority to change strategies/risk. See docs/FINANCE_DATA_SOURCES.md.

@@ -1,0 +1,67 @@
+
+# crewai_trading.yaml
+DefineXAUUSDStrategy:
+    description: >
+      Create a liquidity/structure-based strategy specification for XAUUSD.
+    expected_output: JSON schema with strategy rules.
+    agent: StrategyResearcher
+
+DefineSyntheticStrategy:
+    description: >
+      Create a liquidity/structure-based strategy specification for synthetic indices (e.g., V75, Boom/Crash).
+    expected_output: JSON schema with strategy rules.
+    agent: StrategyResearcher
+
+CollectMarketData:
+    description: >
+      Fetch historical OHLCV data for XAUUSD and synthetic indices for backtesting.
+    expected_output: Parquet/CSV datasets.
+    agent: MarketDataHarvester
+
+RunBacktest:
+    description: >
+      Backtest strategies defined by StrategyResearcher on collected data.
+    expected_output: Backtest reports with performance metrics.
+    agent: BacktestEngineer
+    context: [DefineXAUUSDStrategy, DefineSyntheticStrategy, CollectMarketData]
+
+BuildExpertAdvisor:
+    description: >
+      Build an MT5-compatible expert advisor from the strategy specification.
+    expected_output: MT5 EA file (.ex5).
+    agent: ExpertAdvisorBuilder
+    context: [DefineXAUUSDStrategy, DefineSyntheticStrategy, RunBacktest]
+
+DeployForexEA:
+    description: >
+      Use the EA to trade forex pairs under controlled risk management.
+    expected_output: Trading logs with executed trades.
+    agent: ForexTradingAssistant
+    context: [BuildExpertAdvisor]
+
+MonitorNews:
+    description: >
+      Retrieve high-impact economic events and update strategy guards (pause/scale/exit).
+    expected_output: JSON calendar with event-driven rules.
+    agent: MacroSentinel
+
+ExtractYTStrategies:
+    description: >
+      Extract and parameterize strategies from YouTube transcripts for testing.
+    expected_output: JSON strategy files.
+    agent: YouTubeAnalyst
+
+AllocateSavings:
+    description: >
+      Allocate profits into savings/investment opportunities for long-term growth.
+    expected_output: Allocation report.
+    agent: SavingsManager
+    context: [DeployForexEA]
+
+OrchestratePortfolio:
+    description: >
+      Combine outputs from strategies, backtests, EA performance, news, and savings allocation
+      into one coherent portfolio/risk view.
+    expected_output: Consolidated portfolio dashboard.
+    agent: Orchestrator
+    context: [RunBacktest, DeployForexEA, MonitorNews, ExtractYTStrategies, AllocateSavings]

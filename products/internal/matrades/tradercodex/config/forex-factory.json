@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "database": "var/calendar.sqlite3",
+  "calendar_timezone": null,
+  "verified_unfiltered_source": false,
+  "covered_currencies": [],
+  "refresh_seconds": 3600,
+  "max_age_seconds": 7200,
+  "request_interval_seconds": 300,
+  "timeout_seconds": 15,
+  "max_response_bytes": 2000000,
+  "max_weeks": 54,
+  "history_days": 0,
+  "batch_budget_seconds": 60,
+  "max_consecutive_failures": 3
+}

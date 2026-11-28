@@ -1,0 +1,48 @@
+name: Unit tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      UV_NO_PROGRESS: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install reproducible environment
+        run: |
+          python -m pip install uv==0.7.19
+          uv sync --locked --all-extras
+      - name: Lint, format and type check
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync mypy
+      - name: Offline tests
+        run: uv run --no-sync pytest -m "not integration and not calendar_integration" --cov=codex_trading --cov-report=term-missing
+      - name: Offline configuration smoke check
+        run: |
+          uv run --no-sync codex-trading check-config
+          uv run --no-sync codex-trading status
+          uv run --no-sync codex-worker --check
+          uv run --no-sync codex-ai-report --next-runs
+      - name: Validate Windows script syntax without deployment
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/windows/Test-ScriptSyntax.ps1

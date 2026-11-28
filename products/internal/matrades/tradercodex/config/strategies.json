@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "strategies": [
+    {
+      "strategy_id": "trend-pullback",
+      "version": "1.0.0",
+      "family": "TREND_PULLBACK",
+      "state": "DRAFT",
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "regimes": [
+        "BULLISH_TRENDING",
+        "BEARISH_TRENDING"
+      ],
+      "sessions": [
+        "LONDON",
+        "NEW_YORK"
+      ],
+      "parameters": {
+        "stop_atr_buffer": 0.2,
+        "target_r_multiple": 2.0,
+        "entry_tolerance_atr": 0.25,
+        "max_holding_bars": 16,
+        "expiry_bars": 2,
+        "event_lookback_bars": 4,
+        "max_level_distance_atr": 0.5,
+        "min_relative_volume": 1.0,
+        "partial_fraction": 0.0,
+        "partial_at_r": 1.0,
+        "trailing_atr": null
+      },
+      "required_conditions": [
+        "Closed, valid synchronized D1/H4/H1/M15 context",
+        "Exact family rules in strategies/rules.py; configured known session"
+      ],
+      "confirmation_rules": [
+        "M15 close confirms objective pattern; M5 may refine but cannot override"
+      ],
+      "entry_trigger": "Family predicate on closed M15; next available open within ATR-bounded entry range",
+      "entry_order_type": "MARKET_NEXT_OPEN",
+      "stop_method": "Beyond setup candle/level extreme plus configured ATR buffer",
+      "target_method": "Fixed configured reward/risk multiple from proposed entry and stop",
+      "trailing_method": "None unless trailing_atr configured; tighten only on subsequent closed bars",
+      "invalidation_rules": [
+        "Expiration, opposite structure, unavailable/conflicting context or invalid protective geometry"
+      ],
+      "validation_references": []
+    },
+    {
+      "strategy_id": "key-level-rejection",
+      "version": "1.0.0",
+      "family": "KEY_LEVEL_REJECTION",
+      "state": "DRAFT",
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "regimes": [
+        "BULLISH_TRENDING",
+        "BEARISH_TRENDING",
+        "RANGING"
+      ],
+      "sessions": [
+        "LONDON",
+        "NEW_YORK"
+      ],
+      "parameters": {
+        "stop_atr_buffer": 0.2,
+        "target_r_multiple": 2.0,
+        "entry_tolerance_atr": 0.25,
+        "max_holding_bars": 16,
+        "expiry_bars": 2,
+        "event_lookback_bars": 4,
+        "max_level_distance_atr": 0.5,
+        "min_relative_volume": 1.0,
+        "partial_fraction": 0.0,
+        "partial_at_r": 1.0,
+        "trailing_atr": null
+      },
+      "required_conditions": [
+        "Closed, valid synchronized D1/H4/H1/M15 context",
+        "Exact family rules in strategies/rules.py; configured known session"
+      ],
+      "confirmation_rules": [
+        "M15 close confirms objective pattern; M5 may refine but cannot override"
+      ],
+      "entry_trigger": "Family predicate on closed M15; next available open within ATR-bounded entry range",
+      "entry_order_type": "MARKET_NEXT_OPEN",
+      "stop_method": "Beyond setup candle/level extreme plus configured ATR buffer",
+      "target_method": "Fixed configured reward/risk multiple from proposed entry and stop",
+      "trailing_method": "None unless trailing_atr configured; tighten only on subsequent closed bars",
+      "invalidation_rules": [
+        "Expiration, opposite structure, unavailable/conflicting context or invalid protective geometry"
+      ],
+      "validation_references": []
+    },
+    {
+      "strategy_id": "liquidity-sweep-structure-shift",
+      "version": "1.0.0",
+      "family": "LIQUIDITY_SWEEP_STRUCTURE_SHIFT",
+      "state": "DRAFT",
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "regimes": [
+        "BULLISH_TRENDING",
+        "BEARISH_TRENDING",
+        "RANGING"
+      ],
+      "sessions": [
+        "LONDON",
+        "NEW_YORK"
+      ],
+      "parameters": {
+        "stop_atr_buffer": 0.2,
+        "target_r_multiple": 2.0,
+        "entry_tolerance_atr": 0.25,
+        "max_holding_bars": 16,
+        "expiry_bars": 2,
+        "event_lookback_bars": 4,
+        "max_level_distance_atr": 0.5,
+        "min_relative_volume": 1.0,
+        "partial_fraction": 0.0,
+        "partial_at_r": 1.0,
+        "trailing_atr": null
+      },
+      "required_conditions": [
+        "Closed, valid synchronized D1/H4/H1/M15 context",
+        "Exact family rules in strategies/rules.py; configured known session"
+      ],
+      "confirmation_rules": [
+        "M15 close confirms objective pattern; M5 may refine but cannot override"
+      ],
+      "entry_trigger": "Family predicate on closed M15; next available open within ATR-bounded entry range",
+      "entry_order_type": "MARKET_NEXT_OPEN",
+      "stop_method": "Beyond setup candle/level extreme plus configured ATR buffer",
+      "target_method": "Fixed configured reward/risk multiple from proposed entry and stop",
+      "trailing_method": "None unless trailing_atr configured; tighten only on subsequent closed bars",
+      "invalidation_rules": [
+        "Expiration, opposite structure, unavailable/conflicting context or invalid protective geometry"
+      ],
+      "validation_references": []
+    },
+    {
+      "strategy_id": "bos-retest",
+      "version": "1.0.0",
+      "family": "BOS_RETEST",
+      "state": "DRAFT",
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "regimes": [
+        "BULLISH_TRENDING",
+        "BEARISH_TRENDING"
+      ],
+      "sessions": [
+        "LONDON",
+        "NEW_YORK"
+      ],
+      "parameters": {
+        "stop_atr_buffer": 0.2,
+        "target_r_multiple": 2.0,
+        "entry_tolerance_atr": 0.25,
+        "max_holding_bars": 16,
+        "expiry_bars": 2,
+        "event_lookback_bars": 4,
+        "max_level_distance_atr": 0.5,
+        "min_relative_volume": 1.0,
+        "partial_fraction": 0.0,
+        "partial_at_r": 1.0,
+        "trailing_atr": null
+      },
+      "required_conditions": [
+        "Closed, valid synchronized D1/H4/H1/M15 context",
+        "Exact family rules in strategies/rules.py; configured known session"
+      ],
+      "confirmation_rules": [
+        "M15 close confirms objective pattern; M5 may refine but cannot override"
+      ],
+      "entry_trigger": "Family predicate on closed M15; next available open within ATR-bounded entry range",
+      "entry_order_type": "MARKET_NEXT_OPEN",
+      "stop_method": "Beyond setup candle/level extreme plus configured ATR buffer",
+      "target_method": "Fixed configured reward/risk multiple from proposed entry and stop",
+      "trailing_method": "None unless trailing_atr configured; tighten only on subsequent closed bars",
+      "invalidation_rules": [
+        "Expiration, opposite structure, unavailable/conflicting context or invalid protective geometry"
+      ],
+      "validation_references": []
+    },
+    {
+      "strategy_id": "breakout-continuation",
+      "version": "1.0.0",
+      "family": "BREAKOUT_CONTINUATION",
+      "state": "DRAFT",
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "regimes": [
+        "BULLISH_TRENDING",
+        "BEARISH_TRENDING"
+      ],
+      "sessions": [
+        "LONDON",
+        "NEW_YORK"
+      ],
+      "parameters": {
+        "stop_atr_buffer": 0.2,
+        "target_r_multiple": 2.0,
+        "entry_tolerance_atr": 0.25,
+        "max_holding_bars": 16,
+        "expiry_bars": 2,
+        "event_lookback_bars": 4,
+        "max_level_distance_atr": 0.5,
+        "min_relative_volume": 1.0,
+        "partial_fraction": 0.0,
+        "partial_at_r": 1.0,
+        "trailing_atr": null
+      },
+      "required_conditions": [
+        "Closed, valid synchronized D1/H4/H1/M15 context",
+        "Exact family rules in strategies/rules.py; configured known session"
+      ],
+      "confirmation_rules": [
+        "M15 close confirms objective pattern; M5 may refine but cannot override"
+      ],
+      "entry_trigger": "Family predicate on closed M15; next available open within ATR-bounded entry range",
+      "entry_order_type": "MARKET_NEXT_OPEN",
+      "stop_method": "Beyond setup candle/level extreme plus configured ATR buffer",
+      "target_method": "Fixed configured reward/risk multiple from proposed entry and stop",
+      "trailing_method": "None unless trailing_atr configured; tighten only on subsequent closed bars",
+      "invalidation_rules": [
+        "Expiration, opposite structure, unavailable/conflicting context or invalid protective geometry"
+      ],
+      "validation_references": []
+    },
+    {
+      "strategy_id": "mean-reversion",
+      "version": "1.0.0",
+      "family": "MEAN_REVERSION",
+      "state": "DRAFT",
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "BTCUSD"
+      ],
+      "regimes": [
+        "RANGING"
+      ],
+      "sessions": [
+        "LONDON",
+        "NEW_YORK"
+      ],
+      "parameters": {
+        "stop_atr_buffer": 0.2,
+        "target_r_multiple": 2.0,
+        "entry_tolerance_atr": 0.25,
+        "max_holding_bars": 16,
+        "expiry_bars": 2,
+        "event_lookback_bars": 4,
+        "max_level_distance_atr": 0.5,
+        "min_relative_volume": 1.0,
+        "partial_fraction": 0.0,
+        "partial_at_r": 1.0,
+        "trailing_atr": null
+      },
+      "required_conditions": [
+        "Closed, valid synchronized D1/H4/H1/M15 context",
+        "Exact family rules in strategies/rules.py; configured known session"
+      ],
+      "confirmation_rules": [
+        "M15 close confirms objective pattern; M5 may refine but cannot override"
+      ],
+      "entry_trigger": "Family predicate on closed M15; next available open within ATR-bounded entry range",
+      "entry_order_type": "MARKET_NEXT_OPEN",
+      "stop_method": "Beyond setup candle/level extreme plus configured ATR buffer",
+      "target_method": "Fixed configured reward/risk multiple from proposed entry and stop",
+      "trailing_method": "None unless trailing_atr configured; tighten only on subsequent closed bars",
+      "invalidation_rules": [
+        "Expiration, opposite structure, unavailable/conflicting context or invalid protective geometry"
+      ],
+      "validation_references": []
+    }
+  ],
+  "authorizations": []
+}
