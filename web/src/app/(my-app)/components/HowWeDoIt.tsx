@@ -16,7 +16,7 @@ export default function HowWeDoIt({ data }: { data: HowWeDoItData }) {
         <h2 className="text-headline-lg text-primary mb-16 text-center">
           {data.title}
         </h2>
-        <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="relative grid md:grid-cols-3 gap-8">
           {/* Vertical line for desktop */}
           <div className="absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant/30 hidden lg:block -translate-y-1/2"></div>
           {data.steps.map((step, index) => (

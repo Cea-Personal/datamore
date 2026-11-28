@@ -1,11 +1,12 @@
-import { withSocialMetadata } from '@data/site'
 import type { Metadata } from 'next'
+import { withSocialMetadata } from '@data/site'
+import { enquiryTopic } from '@data/commercial'
 import ContactHero from '../components/ContactHero'
-import { servicePackages } from '@data/commercial'
+
 export const metadata: Metadata = withSocialMetadata({
-  title: 'Free Data & AI Assessment | Datamore',
+  title: 'Request a Free Assessment | Datamore',
   description:
-    'Arrange a free 30-minute discovery call or request a scoped data, integration or automation engagement.',
+    'Tell us about your data or automation requirements and arrange a free 30-minute conversation.',
   alternates: { canonical: '/contact' },
 })
 export default async function ContactPage({
@@ -14,11 +15,6 @@ export default async function ContactPage({
   searchParams: Promise<{ service?: string | string[] }>
 }) {
   const { service } = await searchParams
-  const initialService =
-    typeof service === 'string' &&
-    (service === 'Product enquiry' ||
-      servicePackages.some((p) => p.title === service))
-      ? service
-      : ''
+  const initialService = enquiryTopic(service)
   return <ContactHero initialService={initialService} key={initialService} />
 }

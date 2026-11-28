@@ -14,29 +14,21 @@
     },
     {
       "href": "/solutions/managed-services",
-      "label": "Managed Services"
-    },
-    {
-      "href": "/services",
-      "label": "Service packages"
+      "label": "Managed Support"
     }
   ],
   "productLinks": [
     {
-      "href": "/products/automation-templates",
+      "href": "/products#automation-templates",
       "label": "Automation Templates"
     },
     {
-      "href": "/products/ai-agents-skills",
+      "href": "/products#ai-agents-skills",
       "label": "AI Agents & Skills"
     },
     {
-      "href": "/products/data-engineering-kits",
-      "label": "Data Engineering Kits"
-    },
-    {
-      "href": "/products/solution-accelerators",
-      "label": "Solution Accelerators"
+      "href": "/products#engineering-kits",
+      "label": "Engineering Kits"
     }
   ],
   "companyLinks": [

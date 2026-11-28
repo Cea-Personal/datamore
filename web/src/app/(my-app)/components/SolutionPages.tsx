@@ -1,15 +1,8 @@
-import Link from 'next/link'
-import { PackagesSection, TechnologySection } from './CommercialSections'
-import WorkflowExplorer from './WorkflowExplorer'
-import ArchitectureFlow from './ArchitectureFlow'
-import LandingData from '@data/landing.json'
-import AIData from '@data/services/ai-automation.json'
-import { assessmentCTA, solutions } from '@data/v1'
+import { assessmentCTA, assessmentLabel, solutions } from '@data/v1'
+import { assessmentLink } from '@data/commercial'
 import CTA from './CTA'
 import PageHero from './PageHero'
-import WhatWeDo from './WhatWeDo'
-import HowWeDoIt from './HowWeDoIt'
-import ServiceCapabilities from './ServiceCapabilities'
+import { SolutionCards } from './CommercialSections'
 import SolutionUseCases from './SolutionUseCases'
 
 export function SolutionsOverview() {
@@ -17,40 +10,18 @@ export function SolutionsOverview() {
     <>
       <PageHero
         data={{
-          title: 'Better visibility. Less manual work.',
+          title: 'Solutions',
           subtitle:
-            'Connected data, practical automation and dependable operations for growing organizations. Start with the business problem and build the right scope.',
-          badge: { label: 'Solutions' },
+            'Choose the system or process your business needs to improve.',
+          badge: { label: 'Data, AI & Automation' },
           image: { alt: '', url: '' },
         }}
       />
-      <WhatWeDo data={LandingData.whatWeDo} />
-      <section className="page-container pb-16">
-        <div className="grid md:grid-cols-2 gap-gutter">
-          {solutions.slice(2).map((s) => (
-            <article key={s.slug} className="content-card">
-              <h2 className="text-headline-md mb-4">{s.title}</h2>
-              <p className="text-body-lg text-on-surface-variant mb-6">
-                {s.description}
-              </p>
-              <Link
-                href={`/solutions/${s.slug}`}
-                className="text-label-md text-secondary hover:underline"
-              >
-                Explore {s.title.toLowerCase()}
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-      <PackagesSection featured />
-      <HowWeDoIt data={LandingData.howWeDoIt} />
-      <TechnologySection />
+      <SolutionCards overview />
       <CTA data={assessmentCTA} />
     </>
   )
 }
-
 export function SolutionDetail({
   solution,
 }: {
@@ -72,7 +43,7 @@ export function SolutionDetail({
               name: 'Datamore',
               url: 'https://datamore.org',
             },
-          }).replace(/</g, '\u003c'),
+          }).replace(/</g, '\\u003c'),
         }}
       />
       <PageHero
@@ -81,84 +52,67 @@ export function SolutionDetail({
           subtitle: solution.description,
           badge: { label: 'Solution', icon: solution.icon },
           image: { alt: '', url: '' },
-          slug: { label: 'Free Data & AI Assessment', url: '/contact' },
+          slug: { label: assessmentLabel, url: assessmentLink(solution.title) },
         }}
       />
       <section className="bg-surface-container-low py-16">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-12">
-          <div>
-            <h2 className="text-headline-lg mb-4">The problem</h2>
-            <p className="text-body-lg text-on-surface-variant">
-              {solution.problem}
-            </p>
-          </div>
-          <div>
-            <h2 className="text-headline-lg mb-4">What we help you achieve</h2>
-            <ul className="list-disc pl-5 space-y-3 text-body-md text-on-surface-variant">
-              {solution.outcomes.map((outcome) => (
-                <li key={outcome}>{outcome}</li>
-              ))}
-            </ul>
-          </div>
+        <div className="page-container">
+          <h2 className="text-headline-lg mb-6">What you get</h2>
+          <ul className="grid md:grid-cols-2 gap-gutter">
+            {solution.deliverables.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 text-body-lg text-on-surface-variant"
+              >
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-secondary mt-1 shrink-0"
+                >
+                  check_circle
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <SolutionUseCases solutionSlug={solution.slug} />
-      {solution.slug === 'ai-automation' && <WorkflowExplorer />}
-      {solution.slug === 'system-integration' && (
-        <ArchitectureFlow
-          steps={[
-            'CRM or order system',
-            'Authenticated API or webhook',
-            'Validation, mapping & retries',
-            'Finance, reporting or operations',
-          ]}
-          caption="An integration flow starts with agreed ownership and permissions. Choose the source, map the data and make failures visible before connecting the next system."
-        />
-      )}
-      <PackagesSection solution={solution.slug} />
-      <HowWeDoIt
-        data={{
-          title: 'From the current process to a useful system',
-          steps: solution.steps.map((title, index) => ({
-            number: String(index + 1),
-            title,
-            description: '',
-          })),
-        }}
-      />
-      <section
-        id="technical-capabilities"
-        className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16"
-      >
-        <h2 className="text-headline-lg mb-4">
-          Capabilities behind the solution
-        </h2>
-        <p className="text-body-lg text-on-surface-variant mb-6 max-w-2xl">
-          Data foundations, analytics, AI and integration remain part of the
-          work. We choose what is needed for the agreed outcome.
-        </p>
-        <div className="flex flex-wrap gap-4">
-          {solution.capabilities.map((capability) => (
-            <Link
-              key={capability.href}
-              href={capability.href}
-              className="text-secondary text-label-md underline underline-offset-4"
-            >
-              {capability.label}
-            </Link>
-          ))}
-        </div>
-        {solution.slug === 'ai-automation' && (
-          <details className="mt-8 border border-outline-variant rounded-xl">
-            <summary className="p-6 text-label-lg cursor-pointer">
-              Explore AI implementation capabilities
-            </summary>
-            <ServiceCapabilities data={AIData.capabilities} />
-          </details>
-        )}
+      <section aria-label="Technical details" className="page-container pb-16">
+        <details
+          id="technical-capabilities"
+          className="border border-outline-variant rounded-xl scroll-mt-8"
+        >
+          <summary className="p-6 cursor-pointer text-headline-md">
+            Technical details
+          </summary>
+          <div className="px-6 pb-6 space-y-8">
+            {solution.technical.map((topic) => (
+              <section id={topic.id} key={topic.id} className="scroll-mt-8">
+                <h3 className="text-headline-md mb-3">{topic.title}</h3>
+                <p className="text-body-lg text-on-surface-variant">
+                  {topic.description}
+                </p>
+              </section>
+            ))}
+            {solution.tools.length > 0 && (
+              <div>
+                <h3 className="text-label-lg mb-4">Relevant tools</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {solution.tools.map((tool) => (
+                    <li
+                      key={tool}
+                      className="bg-surface-container-low rounded-lg px-3 py-2 text-label-md"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </details>
       </section>
-      <TechnologySection />
-      <CTA data={assessmentCTA} />
+      <CTA data={assessmentCTA} topic={solution.title} />
     </>
   )
 }

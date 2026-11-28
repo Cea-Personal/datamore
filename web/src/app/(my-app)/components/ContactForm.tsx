@@ -1,15 +1,13 @@
 'use client'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
-import { servicePackages } from '@data/commercial'
+import { assessmentLabel } from '@data/v1'
 
 const emptyForm = {
   name: '',
   email: '',
   organization: '',
-  service: '',
   message: '',
-  systems: '',
   website: '',
   updates: false,
 }
@@ -23,10 +21,7 @@ export default function ContactForm({
 }: {
   initialService?: string
 }) {
-  const [formData, setFormData] = useState({
-    ...emptyForm,
-    service: initialService,
-  })
+  const [formData, setFormData] = useState(emptyForm)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
@@ -35,14 +30,17 @@ export default function ContactForm({
   const isConfigured = Boolean(
     emailConfig.service_id && emailConfig.template_id && emailConfig.user_id,
   )
-  const details = `Service: ${formData.service || 'Please advise'}\n\nRequirements: ${formData.message.trim()}\n\nCurrent systems: ${formData.systems.trim() || 'Not specified'}\n\nOptional product updates: ${formData.updates ? 'Yes, I would like occasional product updates and newsletters.' : 'Not requested'}`
+  const topic = initialService || 'Data & AI Assessment'
+  const details = `Enquiry: ${topic}\n\nRequirements: ${formData.message.trim()}\n\nOptional product updates: ${formData.updates ? 'Yes, I would like occasional product updates.' : 'Not requested'}`
   const mailBody = `Name: ${formData.name.trim()}\nCompany: ${formData.organization.trim() || 'Not specified'}\nEmail: ${formData.email.trim()}\n\n${details}`
-  const emailHref = `mailto:contact@datamore.org?subject=${encodeURIComponent(formData.service || 'Data & AI Assessment')}&body=${encodeURIComponent(mailBody)}`
+  const emailHref = `mailto:contact@datamore.org?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(mailBody)}`
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (inFlight.current || formData.website) return
     if (
-      ![formData.name, formData.email, formData.message].every((v) => v.trim())
+      ![formData.name, formData.email, formData.message].every((value) =>
+        value.trim(),
+      )
     ) {
       setError('Please complete your name, business email and requirements.')
       return
@@ -74,7 +72,7 @@ export default function ContactForm({
               name: formData.name.trim(),
               email: formData.email.trim(),
               organization: formData.organization.trim() || 'Not specified',
-              title: formData.service || 'Data & AI Assessment',
+              title: topic,
               message: `${details}\n\nUpdate preference recorded: ${new Date().toISOString()}`,
             },
           }),
@@ -82,7 +80,7 @@ export default function ContactForm({
       )
       if (!response.ok) throw new Error('Email delivery request failed')
       setSubmitted(true)
-      setFormData({ ...emptyForm })
+      setFormData(emptyForm)
     } catch {
       setError(
         'Your request could not be sent. Your details are still here. Please try again or use the email alternative below.',
@@ -99,8 +97,8 @@ export default function ContactForm({
           Assessment request sent
         </h2>
         <p className="text-body-lg text-on-surface-variant">
-          Thank you for sharing your requirements. We will review your request
-          and get in touch to discuss the next step.
+          Thank you. We will review your request and get in touch to arrange a
+          conversation.
         </p>
         <button
           type="button"
@@ -115,13 +113,18 @@ export default function ContactForm({
       </div>
     )
   return (
-    <div className="content-card space-y-6">
-      <h2 className="text-headline-lg">Request a free assessment</h2>
-      <p className="text-body-md text-on-surface-variant">
-        A few details are enough. Fields marked * are required.
+    <div className="content-card">
+      <h2 className="sr-only">Assessment request form</h2>
+      {initialService && (
+        <p className="text-label-md text-secondary mb-5">
+          Enquiry: {initialService}
+        </p>
+      )}
+      <p className="text-label-md text-on-surface-variant mb-6">
+        Fields marked * are required.
       </p>
       <form
-        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        className="grid md:grid-cols-2 gap-6"
         onSubmit={handleSubmit}
         aria-busy={isSubmitting}
         aria-describedby="assessment-privacy"
@@ -159,7 +162,7 @@ export default function ContactForm({
             maxLength={254}
           />
         </div>
-        <div className="space-y-2">
+        <div className="md:col-span-2 space-y-2">
           <label
             htmlFor="assessment-organization"
             className="block text-label-md"
@@ -178,28 +181,6 @@ export default function ContactForm({
             maxLength={200}
           />
         </div>
-        <div className="space-y-2">
-          <label htmlFor="assessment-service" className="block text-label-md">
-            Service of interest (optional)
-          </label>
-          <select
-            id="assessment-service"
-            name="service"
-            className="assessment-field"
-            value={formData.service}
-            onChange={(e) =>
-              setFormData({ ...formData, service: e.target.value })
-            }
-          >
-            <option value="">Help me choose</option>
-            {servicePackages.map((p) => (
-              <option key={p.id} value={p.title}>
-                {p.title}
-              </option>
-            ))}
-            <option value="Product enquiry">Product enquiry</option>
-          </select>
-        </div>
         <div className="md:col-span-2 space-y-2">
           <label htmlFor="assessment-problem" className="block text-label-md">
             Tell us about your requirements *
@@ -209,7 +190,7 @@ export default function ContactForm({
             name="message"
             className="assessment-field"
             rows={4}
-            placeholder="For example: our weekly sales report takes hours to prepare, or our team manually processes invoices."
+            placeholder="What is taking too much time, or what would you like to improve?"
             value={formData.message}
             onChange={(e) =>
               setFormData({ ...formData, message: e.target.value })
@@ -218,25 +199,9 @@ export default function ContactForm({
             maxLength={3000}
           />
           <p className="text-label-md text-on-surface-variant">
-            Please leave out passwords, sensitive personal information and
-            client datasets.
+            Leave out passwords, sensitive personal information and client
+            datasets.
           </p>
-        </div>
-        <div className="md:col-span-2 space-y-2">
-          <label htmlFor="assessment-systems" className="block text-label-md">
-            Current systems or tools (optional)
-          </label>
-          <input
-            id="assessment-systems"
-            name="systems"
-            className="assessment-field"
-            placeholder="Spreadsheets, CRM, accounting software…"
-            value={formData.systems}
-            onChange={(e) =>
-              setFormData({ ...formData, systems: e.target.value })
-            }
-            maxLength={1000}
-          />
         </div>
         <div className="spam-field" aria-hidden="true">
           <label htmlFor="assessment-website">Leave this field empty</label>
@@ -263,8 +228,8 @@ export default function ContactForm({
               className="mt-1 w-5 h-5 shrink-0 accent-secondary"
             />
             <span>
-              I would like occasional product updates and newsletters
-              (optional). I can unsubscribe by email at any time.
+              Email me occasional product updates (optional). Unsubscribe any
+              time.
             </span>
           </label>
         </div>
@@ -272,13 +237,12 @@ export default function ContactForm({
           id="assessment-privacy"
           className="md:col-span-2 text-body-md text-on-surface-variant"
         >
-          Datamore uses your information to respond to your enquiry and assess
-          your requirements. Online requests are delivered through EmailJS,
-          which processes data in the United States. Read our{' '}
+          We use your details to respond to your enquiry. Form delivery uses
+          EmailJS in the United States. See our{' '}
           <Link href="/privacy" className="text-secondary underline">
             Privacy Policy
           </Link>{' '}
-          for provider, retention and privacy-rights information.
+          for provider, retention and rights information.
         </p>
         {error && (
           <p role="alert" className="md:col-span-2 text-error text-body-md">
@@ -294,13 +258,13 @@ export default function ContactForm({
             {isSubmitting
               ? 'Sending…'
               : isConfigured
-                ? 'Request an assessment'
+                ? assessmentLabel
                 : 'Open assessment email'}
           </button>
           {!isConfigured && (
             <p role="status" className="text-body-md text-on-surface-variant">
-              Your email app will open with these details. Send the email there
-              to complete your request.
+              Send the prefilled email in your email app to complete your
+              request.
             </p>
           )}
           <a

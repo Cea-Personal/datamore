@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
+import { assessmentLabel } from '@data/v1'
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -14,8 +15,7 @@ const groups: Record<string, { href: string; label: string }[]> = {
     { href: '/solutions/data-analytics', label: 'Data & Analytics' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
     { href: '/solutions/system-integration', label: 'System Integration' },
-    { href: '/solutions/managed-services', label: 'Managed Services' },
-    { href: '/services', label: 'Service packages' },
+    { href: '/solutions/managed-services', label: 'Managed Support' },
   ],
   '/about': [
     { href: '/about', label: 'About Datamore' },
@@ -125,7 +125,7 @@ export default function Navbar() {
             onClick={closeMenus}
             className="glassy-button text-on-primary px-4 py-3 rounded-lg text-label-md"
           >
-            Free Data &amp; AI Assessment
+            {assessmentLabel}
           </Link>
         </div>
         <button
@@ -176,7 +176,7 @@ export default function Navbar() {
             onClick={closeMenus}
             className="inline-block glassy-button text-on-primary px-5 py-3 rounded-lg text-label-md"
           >
-            Free Data &amp; AI Assessment
+            {assessmentLabel}
           </Link>
         </div>
       )}

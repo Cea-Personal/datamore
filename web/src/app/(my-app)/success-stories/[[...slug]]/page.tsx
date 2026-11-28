@@ -1,5 +1,5 @@
 import { notFound, permanentRedirect } from 'next/navigation'
-import { solutionUseCases, solutionUseCaseHref } from '@data/v1'
+import { findSolutionUseCase, solutionUseCaseHref } from '@data/v1'
 const legacyAliases: Record<string, string> = {
   'case-study': 'business-reporting',
   'optimizing-liquidity-risk-for-tier-1-fintech': 'business-reporting',
@@ -17,7 +17,7 @@ export default async function SuccessStoriesPage({
   const canonical = Object.hasOwn(legacyAliases, slug[0])
     ? legacyAliases[slug[0]]
     : slug[0]
-  const useCase = solutionUseCases.find((item) => item.slug === canonical)
+  const useCase = findSolutionUseCase(canonical)
   if (!useCase) notFound()
   permanentRedirect(solutionUseCaseHref(useCase))
 }

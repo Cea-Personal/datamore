@@ -1,24 +1,27 @@
-// src/components/ReadyToScaleCTA.tsx
 import Link from 'next/link'
+import { assessmentLabel } from '@data/v1'
+import { assessmentLink } from '@data/commercial'
 
-interface ReadyToScaleCTAData {
-  title: string
-  subtitle: string
-}
-
-export default function ReadyToScaleCTA({ data }: { data: ReadyToScaleCTAData }) {
+export default function CTA({
+  data,
+  topic,
+}: {
+  data: { title: string; subtitle: string }
+  topic?: string
+}) {
   return (
-    <section className="bg-surface-container-low py-24">
-      <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
-        <h2 className="text-headline-lg text-primary mb-6">{data.title}</h2>
-        <p className="text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">
+    <section className="bg-surface-container-low py-16 md:py-20">
+      <div className="page-container text-center">
+        <h2 className="text-headline-lg mb-4">{data.title}</h2>
+        <p className="text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-8">
           {data.subtitle}
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href={"/contact"} className="glassy-button text-on-primary px-10 py-4 rounded-lg text-label-md active:scale-95 transition-transform">
-                Free Data &amp; AI Assessment
-              </Link>
-        </div>
+        <Link
+          href={topic ? assessmentLink(topic) : '/contact'}
+          className="inline-block glassy-button text-white px-8 py-4 rounded-lg text-label-md"
+        >
+          {assessmentLabel}
+        </Link>
       </div>
     </section>
   )

@@ -35,10 +35,11 @@ export default function PrivacyPage() {
         <h2>What you provide</h2>
         <p>
           The assessment form asks for your name, business email and
-          requirements. Company name, service of interest, current systems and
-          the product-update preference are optional. You choose whether to
-          contact us; without contact details and a description of your request,
-          we cannot respond meaningfully.
+          requirements. Company name and the product-update preference are
+          optional. If you arrive through a solution or product enquiry link,
+          its topic is included with your message. You choose whether to contact
+          us; without contact details and a description of your request, we
+          cannot respond meaningfully.
         </p>
         <p>
           Please do not include passwords, API keys, payment details, sensitive

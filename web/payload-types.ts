@@ -542,7 +542,6 @@ export interface Knowledge {
   tags?: string[] | null;
   contentGenerationValue?: number | null;
   approvedForContentGeneration?: boolean | null;
-  processingStatus?: ('pending' | 'processed' | 'failed') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -972,7 +971,6 @@ export interface KnowledgeSelect<T extends boolean = true> {
   tags?: T;
   contentGenerationValue?: T;
   approvedForContentGeneration?: T;
-  processingStatus?: T;
   updatedAt?: T;
   createdAt?: T;
 }

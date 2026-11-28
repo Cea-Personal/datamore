@@ -1,11 +1,8 @@
-// Public V1 content. Original service, story and article sources remain in place.
-// Company and reviewed resources are part of the public website.
-export const secondaryPagesVisible = true
-
+export const assessmentLabel = 'Request a free assessment'
 export const assessmentCTA = {
-  title: 'Start with the problem. Find the next step.',
+  title: 'Talk through your project',
   subtitle:
-    'A free Data & AI Assessment to understand your business, review the bottleneck, and decide whether a small diagnostic or implementation makes sense.',
+    'Start with a free 30-minute conversation. We will review your requirements before quoting any paid work.',
 }
 
 export const solutions = [
@@ -14,194 +11,124 @@ export const solutions = [
     title: 'Data & Analytics',
     icon: 'insights',
     description:
-      'Bring scattered data together, replace manual reporting, and give your team a reliable view of the business.',
-    problem:
-      'Your data lives in different tools. Reporting takes too long, and the numbers don’t always agree.',
-    outcomes: [
-      'One consistent view of sales, customers and operations',
-      'Reporting that runs without repeated spreadsheet work',
-      'Clear metrics your team can use to make decisions',
+      'Bring sales, inventory and operational data into reports your team can trust.',
+    deliverables: [
+      'Connections to the business data you need',
+      'A warehouse and shared metric definitions',
+      'Dashboards with scheduled refreshes and data quality checks',
+      'Documentation and a handover for your team',
     ],
-    steps: [
-      'Connect business systems',
-      'Build a reliable data foundation',
-      'Agree on business metrics',
-      'Deliver dashboards and reporting',
+    technical: [
+      {
+        id: 'data-foundations',
+        title: 'Data foundations',
+        description:
+          'Pipelines move data from agreed sources into a warehouse. Validation checks, access permissions and visible failures are part of the implementation.',
+      },
+      {
+        id: 'bi-analytics',
+        title: 'Analytics & BI',
+        description:
+          'Shared data models define metrics consistently across dashboards. Reports include refresh schedules and checks against source records.',
+      },
     ],
-    capabilities: [
-      { href: '/services/data-foundations', label: 'Data Foundations' },
-      { href: '/services/bi-analytics', label: 'Analytics & BI' },
-      { href: '/services/systems-integration', label: 'System Integration' },
-    ],
+    tools: ['Python', 'SQL', 'PostgreSQL', 'dbt', 'Power BI'],
   },
   {
     slug: 'ai-automation',
     title: 'AI Automation',
     icon: 'smart_toy',
     description:
-      'Reduce repetitive knowledge and operational work with AI-assisted workflows and human review where it matters.',
-    problem:
-      'Your team spends too much time searching for information, processing documents, and moving work between tools.',
-    outcomes: [
-      'Answers grounded in approved company knowledge',
-      'Less repetitive document handling and routing',
-      'Human approval for decisions that need judgment',
+      'Search company knowledge and process documents with AI workflows that keep people in control.',
+    deliverables: [
+      'Connections to approved documents and business tools',
+      'A knowledge assistant or document-processing workflow',
+      'Validation, source references and human approval where needed',
+      'Evaluation checks and operating instructions',
     ],
-    steps: [
-      'Understand the manual process',
-      'Connect tools and approved knowledge',
-      'Build and test an assisted workflow',
-      'Measure time saved and review quality',
-    ],
-    capabilities: [
+    technical: [
       {
-        href: '/services/ai-automation#technical-capabilities',
-        label: 'AI assistants, RAG & document workflows',
+        id: 'ai-workflows',
+        title: 'Knowledge and document workflows',
+        description:
+          'Retrieval uses approved sources and respects document access. We test with representative questions or records, flag uncertainty and define when the workflow needs a person.',
       },
-      { href: '/services/systems-integration', label: 'System Integration' },
     ],
+    tools: ['n8n', 'Python', 'LLM APIs', 'Qdrant', 'PostgreSQL'],
   },
   {
     slug: 'system-integration',
     title: 'System Integration',
     icon: 'hub',
     description:
-      'Connect your business applications so information moves reliably between teams and tools.',
-    problem:
-      'Customer, order and financial information has to be copied between systems, creating delays and duplicate records.',
-    outcomes: [
-      'Connected applications with clear data ownership',
-      'Validated information and fewer duplicate entries',
-      'Visible failures, safe retries and documented handover',
+      'Keep customer, order and financial information in sync across your business applications.',
+    deliverables: [
+      'Connections between agreed source and destination systems',
+      'Field mapping, validation and duplicate checks',
+      'Safe retries and alerts when an update fails',
+      'A recovery runbook and connection documentation',
     ],
-    steps: [
-      'Map systems and data ownership',
-      'Agree on API and access requirements',
-      'Build and validate the integration',
-      'Document, monitor and support',
-    ],
-    capabilities: [
+    technical: [
       {
-        href: '/services/systems-integration',
-        label: 'APIs, webhooks & workflow integration',
+        id: 'systems-integration',
+        title: 'APIs, webhooks and scheduled syncs',
+        description:
+          'We confirm API access and platform compatibility before implementation. Authentication, data ownership, rate limits and recovery behaviour are defined for each connection.',
       },
     ],
+    tools: ['REST APIs', 'GraphQL', 'n8n', 'Python', 'PostgreSQL'],
   },
   {
     slug: 'managed-services',
-    title: 'Managed Data & Automation',
+    title: 'Managed Support',
     icon: 'monitoring',
     description:
-      'Keep your pipelines, reports and workflows useful with ongoing maintenance and focused improvements.',
-    problem:
-      'A workflow or dashboard is live, but someone still needs to watch for failures, manage changes and keep the documentation current.',
-    outcomes: [
+      'Maintain the pipelines, dashboards and workflows your business already depends on.',
+    deliverables: [
       'An agreed monitoring and maintenance plan',
-      'Clear escalation paths and support responsibilities',
-      'A prioritized backlog of improvements',
+      'Investigation of failures within the support scope',
+      'Connection updates and current operating documentation',
+      'Regular reviews of recurring issues and improvements',
     ],
-    steps: [
-      'Review the existing system',
-      'Agree on coverage and response expectations',
-      'Monitor and maintain the agreed scope',
-      'Review performance and improvements',
-    ],
-    capabilities: [
+    technical: [
       {
-        href: '/services#managed-data-automation',
-        label: 'Managed service package',
+        id: 'managed-support',
+        title: 'Coverage and operating responsibilities',
+        description:
+          'We agree on the systems covered, access boundaries, response expectations and escalation path. Monitoring and maintenance use the tools appropriate to your existing environment.',
       },
-      { href: '/trust', label: 'Security & Trust' },
     ],
+    tools: [],
   },
 ] as const
 
-export const problems = [
-  {
-    title: 'Scattered data',
-    description:
-      'Business information lives across spreadsheets, applications and databases.',
-    icon: 'database',
-  },
-  {
-    title: 'Manual reporting',
-    description:
-      'Your team copies, cleans and reconciles data before it can answer basic questions.',
-    icon: 'table_chart',
-  },
-  {
-    title: 'Poor visibility',
-    description:
-      'It is hard to see what is happening across customers, sales and operations.',
-    icon: 'visibility',
-  },
-  {
-    title: 'Repetitive workflows',
-    description:
-      'People spend their time searching, processing documents and repeating the same tasks.',
-    icon: 'repeat',
-  },
-  {
-    title: 'Disconnected systems',
-    description:
-      'Important tools do not exchange information reliably, creating duplicate work.',
-    icon: 'sync_problem',
-  },
-]
+export type SolutionSlug = (typeof solutions)[number]['slug']
+export type SolutionUseCase = {
+  slug: string
+  title: string
+  solutionSlug: SolutionSlug
+  problem: string
+  approach: readonly string[]
+  evaluation: string
+  aliases?: readonly string[]
+  interactive?: boolean
+}
 
-export const useCases = [
-  {
-    title: 'Automated business reporting',
-    description:
-      'Connect operational systems and replace recurring spreadsheet preparation.',
-    solution: 'Data & Analytics',
-    href: '/solutions/data-analytics#use-case-business-reporting',
-  },
-  {
-    title: 'Customer & sales intelligence',
-    description:
-      'Combine CRM, marketing and transaction data to understand conversion, retention and revenue.',
-    solution: 'Data & Analytics',
-    href: '/solutions/data-analytics#use-case-scaling-data-maturity-for-growth',
-  },
-  {
-    title: 'Operations analytics',
-    description:
-      'Bring inventory, logistics or service performance into a consistent view.',
-    solution: 'Data & Analytics',
-    href: '/solutions/data-analytics#use-case-supply-chain-predictive-modeling',
-  },
-  {
-    title: 'Internal knowledge assistant',
-    description:
-      'Help teams query approved documents with answers that point back to their sources.',
-    solution: 'AI Automation',
-    href: '/solutions/ai-automation#use-case-enterprise-knowledge-retrieval',
-  },
-  {
-    title: 'Document & workflow automation',
-    description:
-      'Extract, classify, summarize and route documents, with human approval where required.',
-    solution: 'AI Automation',
-    href: '/solutions/ai-automation#use-case-document-workflow-automation',
-  },
-]
-
-// These are proposed approaches, not completed engagements or demonstrations.
-export const solutionUseCases = [
+export const solutionUseCases: readonly SolutionUseCase[] = [
   {
     slug: 'business-reporting',
-    title: 'From scattered sales data to useful reporting',
+    title: 'Sales reporting with shared business metrics',
     solutionSlug: 'data-analytics',
     problem:
-      'Sales and inventory information is spread across e-commerce, finance and warehouse tools. A weekly report starts with manual reconciliation.',
+      'Sales, finance and operations use separate spreadsheets and systems. Preparing a report takes hours, and the numbers do not always agree.',
     approach: [
-      'Connect the relevant systems and validate incoming data.',
-      'Agree on sales and inventory definitions with the business.',
-      'Build reporting with checks, scheduled updates and visible data freshness.',
+      'Connect the relevant sources and validate incoming records.',
+      'Agree on sales and inventory definitions in a shared data model.',
+      'Deliver scheduled dashboards and compare them with source records.',
     ],
     evaluation:
-      'Compare reporting preparation time and reconciliation errors against the current process.',
+      'Compare reporting preparation time, metric consistency and reconciliation errors with the current process.',
+    aliases: ['scaling-data-maturity-for-growth'],
   },
   {
     slug: 'supply-chain-predictive-modeling',
@@ -244,20 +171,7 @@ export const solutionUseCases = [
     ],
     evaluation:
       'Measure answer usefulness, source accuracy and search time on an agreed set of questions.',
-  },
-  {
-    slug: 'scaling-data-maturity-for-growth',
-    title: 'Move from spreadsheets to shared business metrics',
-    solutionSlug: 'data-analytics',
-    problem:
-      'A growing business relies on separate spreadsheets that disagree about customers, sales and performance.',
-    approach: [
-      'Identify the decisions and reports that matter first.',
-      'Create a small data model with consistent metric definitions.',
-      'Deliver one useful dashboard before expanding the platform.',
-    ],
-    evaluation:
-      'Check metric consistency, team adoption and preparation time before expanding scope.',
+    interactive: true,
   },
   {
     slug: 'document-workflow-automation',
@@ -272,6 +186,7 @@ export const solutionUseCases = [
     ],
     evaluation:
       'Compare handling time, extraction accuracy and the number of records needing manual correction against the current process.',
+    interactive: true,
   },
   {
     slug: 'connected-customer-order-records',
@@ -301,28 +216,13 @@ export const solutionUseCases = [
     evaluation:
       'Review failed runs, time to detect and resolve issues, recurring incidents and completion of agreed maintenance tasks.',
   },
-] as const
-
-export const focusSegments = [
-  {
-    title: 'Retail & e-commerce',
-    description:
-      'Understand sales, customers and inventory across your channels.',
-  },
-  {
-    title: 'Growing businesses',
-    description:
-      'Replace spreadsheet bottlenecks and repetitive work as your team grows.',
-  },
-  {
-    title: 'Nonprofits & impact organizations',
-    description:
-      'Bring programme reporting and operational information together.',
-  },
 ]
 
-export function solutionUseCaseHref(
-  useCase: (typeof solutionUseCases)[number],
-) {
+export function findSolutionUseCase(slug: string) {
+  return solutionUseCases.find(
+    (item) => item.slug === slug || item.aliases?.includes(slug),
+  )
+}
+export function solutionUseCaseHref(useCase: SolutionUseCase) {
   return `/solutions/${useCase.solutionSlug}#use-case-${useCase.slug}`
 }

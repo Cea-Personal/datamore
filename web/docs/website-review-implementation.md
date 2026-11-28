@@ -1,5 +1,19 @@
 # Website review implementation — 28 November 2026
 
+## Current simplified structure
+
+This update supersedes the earlier section and package layouts recorded below.
+
+- Homepage: five blocks — hero, four solution cards, one product teaser, three delivery steps and an assessment invitation. Removed standalone business pillars, problems, package listings, homepage use cases, industry blocks and the technology wall.
+- Solutions: one overview and four detail pages. Each detail has deliverables, relevant use cases, optional technical details (up to five tools) and an assessment action. No repeated package catalogue, general delivery process or full-stack list.
+- Sales reporting and shared-metric examples are merged. Earlier case slugs still resolve to the combined example; the old solution fragment remains as an alias. AI implementation steps are interactive inside their use cases, replacing the separate workflow explorer.
+- Technical service pages redirect directly to the corresponding technical section within Solutions. `/services` redirects to the Solutions overview.
+- Products: one page, three development categories. Data Engineering Kits and Solution Accelerators are combined as Engineering Kits. Old category URLs redirect to their matching product anchors. Published releases can get detailed pages when actual demos, setup, pricing and licence terms exist.
+- About: mission, audience and founder-led working model. Contact: one introduction and four enquiry fields, plus the separate optional update preference and necessary delivery/privacy notice. Solution/product context is preserved from links without another selection field.
+- One primary assessment label is used across the navigation and solution journey. Resources remains in the footer.
+- Legacy package enquiry parameters remain supported. CMS, authentication, database/storage configuration and mail provider configuration are unchanged.
+
+
 The November review supersedes the earlier V1 visibility/freeze recommendations. About and reviewed resources are public again. The public work pages describe business problems, approaches and evaluation criteria without hypothetical labels, client-result claims or invented delivery evidence.
 
 ## Current navigation update
@@ -78,3 +92,14 @@ Production inbox delivery, Search Console, registration, infrastructure regions/
 - Five homepage use-case links resolve to existing solution section anchors.
 - Nine representative retired Work/story URLs redirect permanently and directly to Solutions or a specific use case; two malformed/unknown URLs return 404. The sitemap contains 25 canonical pages and no Work URLs.
 - Twenty-one responsive page checks at 375px, 768px and 1440px pass with no overflow or runtime errors, including expanded use cases. Keyboard disclosure operation and mobile navigation pass.
+
+## Simplification verification
+
+- TypeScript and production build pass. The first build hit a Turbopack Google Fonts processing error; a clean generated build resolved it without a font or infrastructure change.
+- The homepage renders five main blocks and four solution cards. Retired problem, pillar, package, industry and technology sections are absent.
+- All 17 canonical sitemap pages return HTTP 200 with correct canonical URLs and no hypothetical labels. Service and product-detail redirects are absent from the sitemap.
+- Thirteen representative retired service, product and merged-case URLs return direct HTTP 308 redirects. Three unknown/malformed URLs return HTTP 404. A legacy technical link opens its destination disclosure.
+- Thirty-six responsive checks across 375px, 768px, 1024px and 1440px pass, including expanded use cases and technical details; no horizontal overflow, broken loaded images or runtime errors were observed.
+- The four-field enquiry form preserves legacy and current enquiry topics, optional company, separate unchecked marketing preference, validation, retained data on provider error, accepted-delivery success, reset and the email alternative. EmailJS responses were intercepted; no real email was sent.
+- Product and solution actions carry their enquiry context through to Contact. AI steps switch inside the associated use case. The merged reporting case keeps its old fragment alias.
+- Desktop homepage, Products and Contact, plus mobile homepage screenshots were inspected. Resources remains accessible in the footer.
